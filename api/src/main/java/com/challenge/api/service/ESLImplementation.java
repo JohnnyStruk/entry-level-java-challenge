@@ -6,7 +6,7 @@ import java.util.*;
 
 @Service
 public class ESLImplementation implements EmployeeServiceLayer{
-    private final Map<UUID, Employee> mockData = new HashMap<>();
+    private final Map<UUID, Employee> mockData = new HashMap<>(); // mock data for the GET and POST functions
 
     @Override
     public List<Employee> getAllEmployees() {
