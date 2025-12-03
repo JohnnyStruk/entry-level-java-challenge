@@ -1,16 +1,16 @@
 package com.challenge.api.service;
+
 import com.challenge.api.model.Employee;
 import org.springframework.stereotype.Service;
-
 import java.util.*;
 
 @Service
-public class ServiceImplementation implements EmployeeServiceLayer {
+public class ESLImplementation implements EmployeeServiceLayer{
     private final Map<UUID, Employee> mockData = new HashMap<>();
+
     @Override
     public List<Employee> getAllEmployees() {
-        ArrayList<Employee> employees = new ArrayList<>(mockData.values());
-        return employees;
+        return new ArrayList<>(mockData.values());
     }
 
     @Override
@@ -19,9 +19,9 @@ public class ServiceImplementation implements EmployeeServiceLayer {
     }
 
     @Override
-    public Employee createEmployee(Employee employee) {
-        employee.setUuid(UUID.randomUUID());
-        mockData.put(employee.getUuid(), employee);
-        return employee;
+    public Employee createEmployee(Employee emp) {
+        emp.setUuid(UUID.randomUUID());
+        mockData.put(emp.getUuid(),emp);
+        return emp;
     }
 }
